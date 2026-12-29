@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>AK Soft</title>
+<meta name="description" content="シンプルで誰もが使いやすい、無料の音楽制作ソフト。ピアノ音源と、歌や楽器の音を整えるエフェクトを、Windows と Mac 向けに配布しています。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&family=Outfit:wght@700&display=swap">
+<style>
+@property --v{syntax:"<number>";inherits:true;initial-value:.5}
+:root{--bg:#0e0f12;--screen:#15171b;--panel:#1e2126;--line:#30353d;--ink:#e9ebee;--mute:#a4abb6;--hot:#ff6a45;--on:#121316}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:400 16px/1.8 "LINE Seed JP","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;line-break:strict;word-break:auto-phrase;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
+h1,h2,h3{line-height:1.3;font-weight:700;word-break:auto-phrase;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px)}
+a{color:inherit;text-underline-offset:.25em;text-decoration-color:#6d747f}
+a:hover{text-decoration-color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:8px}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.logo{font:700 1em/1.1 Outfit,"LINE Seed JP",sans-serif;letter-spacing:-.01em;word-spacing:-.08em;white-space:nowrap}
+.logo i{font-style:normal;color:var(--hot)}
+
+header{position:sticky;top:0;z-index:5;background:#0e0f12f2;border-bottom:1px solid #22262c}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
+header .logo{font-size:26px;text-decoration:none}
+nav{display:flex;gap:clamp(12px,2.4vw,32px);font-size:15px}
+nav a{text-decoration:none;padding-block:10px;white-space:nowrap}
+nav a:hover{color:var(--hot)}
+
+.hero{display:grid;grid-template:"say dial" auto "now dial" 1fr/minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,5vw,72px);padding-block:clamp(28px,4.5vw,64px)}
+.say{grid-area:say}
+h1{font-size:clamp(34px,5.2vw,64px);line-height:1.2}
+h1 span{display:block}
+.say p{margin-top:22px;max-width:32em}
+.dial{grid-area:dial;align-self:center;justify-self:center;position:relative;width:100%;max-width:540px;aspect-ratio:1;--v:0.5000;transition:--v .28s ease-out}
+.dial svg{position:absolute;inset:22%;width:56%;height:56%;touch-action:pan-y;cursor:grab;border-radius:50%}
+.dial svg:active{cursor:grabbing}
+.dial .arc{stroke-dasharray:calc(var(--v)*100px) 200px}
+.dial .hand{transform:rotate(calc(-140deg + var(--v)*280deg));transform-origin:200px 200px}
+.dial button{position:absolute;width:13.5%;aspect-ratio:1;padding:0;border:0;background:none;translate:-50% -50%;cursor:pointer;color:var(--mute);font-family:inherit;font-size:13px;line-height:1.3;transition:scale .2s}
+.dial button img{width:100%;height:100%;opacity:.72;transition:opacity .2s}
+.dial button span{position:absolute;top:calc(100% + 4px);left:50%;translate:-50%;white-space:nowrap}
+.dial button:hover img,.dial button[aria-pressed=true] img{opacity:1}
+.dial button:hover,.dial button[aria-pressed=true]{color:var(--ink)}
+.dial button[aria-pressed=true]{scale:1.24}
+.dial p{position:absolute;left:0;right:0;bottom:3%;text-align:center;font-size:14px;line-height:1.5;color:var(--mute)}
+.now{grid-area:now;margin-top:clamp(24px,3vw,40px);padding-top:clamp(20px,2.4vw,30px);border-top:1px solid var(--line);min-height:236px}
+.now .logo{font-size:clamp(34px,4vw,46px)}
+.now .want{margin-top:10px}
+.now p:last-of-type{color:var(--mute);margin-block:2px 18px;max-width:34em}
+.want{font-weight:700;font-size:18px;line-height:1.5}
+
+.btn{display:inline-flex;align-items:baseline;justify-content:center;gap:8px;min-height:48px;padding:11px 18px;border-radius:10px;border:1px solid #3b414a;background:#272b31;font-weight:700;line-height:1.5;text-decoration:none;white-space:nowrap}
+.btn small{font-weight:400;font-size:13px}
+.btn:hover{border-color:var(--hot)}
+.btn.hot,.pc .win,.apple .mac{background:var(--hot);border-color:var(--hot);color:var(--on)}
+.btn.hot:hover,.pc .win:hover,.apple .mac:hover{background:#ff8162}
+
+.how{background:var(--hot);color:var(--on)}
+.how .wrap{padding-block:clamp(36px,5vw,68px)}
+.how ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.4vw,48px);margin-top:clamp(22px,3vw,38px)}
+.how h3{font-size:22px;margin-top:16px}
+.how svg{display:block;width:100%;height:auto;background:var(--screen);border-radius:14px}
+.how text{font:700 21px "LINE Seed JP","Hiragino Sans",Meiryo,sans-serif;fill:var(--ink)}
+
+.list{padding-block:clamp(44px,6vw,88px) 0}
+.group{margin-top:clamp(26px,3.6vw,48px)}
+.group h3{font-size:20px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--panel);border-radius:16px;overflow:hidden;scroll-margin-top:84px}
+.card:target{outline:2px solid var(--hot)}
+.shot{background:var(--screen);aspect-ratio:8/5;display:grid;place-items:center;padding:10px}
+.shot img{width:100%;height:100%;object-fit:contain}
+.text{flex:1;display:flex;flex-direction:column;padding:clamp(18px,2.2vw,28px)}
+.card h4{font-size:32px;line-height:1.1;margin-block:4px 12px}
+.card h4 .logo{white-space:normal}
+.card ul{list-style:none;margin-block:14px 20px;font-size:15px;line-height:1.65;color:var(--mute)}
+.card li{padding:7px 0 7px 22px;border-top:1px solid var(--line);position:relative}
+.card li::before{content:"";position:absolute;left:3px;top:1.05em;width:8px;height:8px;border-radius:50%;background:var(--hot)}
+.listen{font-size:14px;line-height:1.6;margin-bottom:20px}
+audio{display:block;width:100%;height:44px;margin-top:8px}
+.get{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.get .btn{flex:1 1 118px;flex-direction:column;align-items:center;gap:0;padding:8px 10px;line-height:1.45}
+.more{padding:10px 6px;font-size:15px;white-space:nowrap}
+@media(min-width:640px){
+/* グループの本数が奇数のとき、最後の 1 本を横長にして、すき間を作らない */
+.card:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(min-width:860px){
+.card:last-child:nth-child(odd){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.card:last-child:nth-child(odd) .shot{aspect-ratio:auto}
+.card:last-child:nth-child(odd) .shot img{height:auto}
+}
+
+.set,.help{padding-top:clamp(56px,7vw,104px)}
+.lead{margin-top:14px;max-width:44em}
+.os{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.os>div{background:var(--panel);border-radius:16px;padding:clamp(20px,2.6vw,34px)}
+.os h3{font-size:24px}
+.os p{color:var(--mute);font-size:15px}
+.os ol{margin-top:16px;padding-left:1.5em}
+.os li{padding-block:6px;padding-left:4px}
+.os li::marker{color:var(--hot);font:700 18px Outfit,sans-serif}
+.why{margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.6vw,34px)}
+.why h3{font-size:20px;margin-bottom:8px}
+.why p{max-width:52em}
+.help dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(24px,4vw,56px);margin-top:28px}
+.help dt{font-weight:700;font-size:18px;line-height:1.5;margin-bottom:6px}
+.help dd{color:#c3c8d0}
+footer{margin-top:clamp(56px,7vw,104px);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{padding-block:34px 48px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px clamp(28px,5vw,80px)}
+footer .logo{font-size:26px;color:var(--ink)}
+footer p+p{margin-top:6px}
+
+@media(max-width:759px){
+header .wrap{min-height:58px}
+nav{gap:14px;font-size:14px}nav a:nth-child(2){display:none}
+.hero{grid-template:"say" "dial" "now"/minmax(0,1fr)}
+.dial{max-width:420px;margin-top:22px}.dial svg{inset:25%;width:50%;height:50%}
+.now{margin-top:12px}
+.how ul,.os,.help dl,footer .wrap{grid-template-columns:minmax(0,1fr)}
+.how li{display:grid;grid-template-columns:42% minmax(0,1fr);gap:0 16px;align-items:center}
+.how h3{margin:0;font-size:19px;align-self:end}.how li p{align-self:start;font-size:15px;line-height:1.65}.how svg{grid-row:span 2}
+}
+@media(max-width:639px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){header .logo{font-size:22px}nav{gap:11px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top" aria-label="AK Soft の先頭へ">AK <i>Soft</i></a>
+<nav aria-label="ページの中の案内"><a href="#softs">ソフト</a><a href="#how">使い方</a><a href="#install">入れ方</a><a href="#help">困ったとき</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero wrap" aria-label="はじめに">
+<div class="say">
+<h1><span>シンプルで</span><span>誰もが使いやすい</span><span>ソフト。</span></h1>
+<p>AK Soft は、無料の音楽制作ソフトです。ピアノ音源と、歌や楽器の音を整えるエフェクトを、個人で作っています。Windows と Mac で使えて、登録はいりません。</p>
+</div>
+<div class="dial" id="dial">
+<svg viewBox="0 0 400 400" id="knob" role="slider" tabindex="0" aria-label="ソフトを選ぶつまみ" aria-valuemin="0" aria-valuemax="6" aria-valuenow="3" aria-valuetext="AK EQ">
+<defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f454f"/><stop offset="1" stop-color="#23262c"/></linearGradient></defs>
+<circle cx="200" cy="200" r="190" fill="#1e2126"/>
+<g fill="none" stroke-width="16" stroke-linecap="round"><path d="M88.9 332.4A172.8 172.8 0 1 1 311.1 332.4" stroke="#30353d"/><path class="arc" pathLength="100" d="M88.9 332.4A172.8 172.8 0 1 1 311.1 332.4" stroke="#ff6a45"/></g>
+<ellipse cx="200" cy="214" rx="140" ry="138" fill="#0c0d0f" opacity=".55"/>
+<circle cx="200" cy="200" r="140" fill="url(#k)"/><circle cx="200" cy="200" r="139" fill="none" stroke="#59606c" stroke-opacity=".5" stroke-width="1.5"/>
+<path class="hand" d="M200 76V126" stroke="#e9ebee" stroke-width="13" stroke-linecap="round"/>
+</svg>
+<button type="button" style="left:22.36%;top:82.94%" data-id="ak-piano" data-name="Piano" data-want="ピアノを弾きたい" data-line="実物のピアノの振動を計算で再現する、ピアノ音源です。アプリだけでも弾けて、DAW でも使えます。" aria-pressed="false" aria-label="AK Piano"><img src="icons/ak-piano.svg" alt="" width="64" height="64"><span>Piano</span></button>
+<button type="button" style="left:7.07%;top:52.50%" data-id="ak-vocal-fx" data-name="Vocal FX" data-want="歌を仕上げたい" data-line="歌の仕上げに要るものを、1 つの画面にまとめたエフェクトです。プリセットを選んで、つまみを回すだけで使えます。" aria-pressed="false" aria-label="AK Vocal FX"><img src="icons/ak-vocal-fx.svg" alt="" width="64" height="64"><span>Vocal FX</span></button>
+<button type="button" style="left:18.72%;top:20.49%" data-id="ak-inst-fx" data-name="Inst FX" data-want="楽器の音を仕上げたい" data-line="楽器の音作りに要るものを、1 つの画面にまとめたエフェクトです。楽器を選んで、つまみを回すだけで使えます。" aria-pressed="false" aria-label="AK Inst FX"><img src="icons/ak-inst-fx.svg" alt="" width="64" height="64"><span>Inst FX</span></button>
+<button type="button" style="left:50.00%;top:7.00%" data-id="ak-eq" data-name="EQ" data-want="音色を整えたい" data-line="楽器を選ぶと、どこを上げるとどう良くなるかを教えてくれる、10 バンドのイコライザーです。" aria-pressed="true" aria-label="AK EQ"><img src="icons/ak-eq.svg" alt="" width="64" height="64"><span>EQ</span></button>
+<button type="button" style="left:81.28%;top:20.49%" data-id="ak-comp" data-name="Comp" data-want="音の大きさを揃えたい" data-line="タイプを選んで、つまみを 1 つ回すだけのコンプレッサーです。" aria-pressed="false" aria-label="AK Comp"><img src="icons/ak-comp.svg" alt="" width="64" height="64"><span>Comp</span></button>
+<button type="button" style="left:92.93%;top:52.50%" data-id="ak-reverb" data-name="Reverb" data-want="響きを付けたい" data-line="トラックの楽器をプリセットから選んで、つまみを回すだけのリバーブです。" aria-pressed="false" aria-label="AK Reverb"><img src="icons/ak-reverb.svg" alt="" width="64" height="64"><span>Reverb</span></button>
+<button type="button" style="left:77.64%;top:82.94%" data-id="ak-wide" data-name="Wide" data-want="音を左右に広げたい" data-line="つまみを回すだけで、音が左右に広がるエフェクトです。広がりは、絵で見て確かめられます。" aria-pressed="false" aria-label="AK Wide"><img src="icons/ak-wide.svg" alt="" width="64" height="64"><span>Wide</span></button>
+<p>つまみを回すか<br>アイコンを押す</p>
+</div>
+<div class="now" id="now" aria-live="polite">
+<span class="logo">AK <i id="n-name">EQ</i></span>
+<p class="want" id="n-want">音色を整えたい</p>
+<p id="n-line">楽器を選ぶと、どこを上げるとどう良くなるかを教えてくれる、10 バンドのイコライザーです。</p>
+<a class="btn hot" id="n-go" href="#ak-eq">ダウンロードへ</a>
+</div>
+</section>
+
+<section class="how" id="how"><div class="wrap">
+<h2>使い方は、選んで、動かすだけ。</h2>
+<ul>
+<li><svg viewBox="0 0 360 170" aria-hidden="true"><rect x="28" y="56" width="42" height="58" rx="9" fill="#272b31"/><path d="M53 77l-9 8 9 8" fill="none" stroke="#a4abb6" stroke-width="4"/><rect x="80" y="56" width="200" height="58" rx="9" fill="#0e0f12" stroke="#59606c" stroke-width="2"/><text x="98" y="93">ピアノ</text><path d="M246 80h18l-9 12z" fill="#a4abb6"/><rect x="290" y="56" width="42" height="58" rx="9" fill="#272b31"/><path d="M307 77l9 8-9 8" fill="none" stroke="#a4abb6" stroke-width="4"/></svg>
+<h3>選ぶ</h3><p>楽器や曲の雰囲気に合うものを、一覧から選びます。</p></li>
+<li><svg viewBox="0 0 360 170" aria-hidden="true"><g fill="none" stroke-width="9" stroke-linecap="round"><path d="M81.3 130.2A58 58 0 1 1 148.7 130.2" stroke="#30353d"/><path d="M81.3 130.2A58 58 0 0 1 152 38.2" stroke="#ff6a45"/></g><circle cx="115" cy="83" r="45" fill="#3b414a"/><path d="M134 59l8-10" stroke="#e9ebee" stroke-width="6" stroke-linecap="round"/><g stroke-width="7" stroke-linecap="round"><path d="M225 30V140M265 30V140M305 30V140" stroke="#30353d"/><path d="M225 85V60M305 85V70" stroke="#ff6a45"/></g><g fill="#59606c"><rect x="210" y="47" width="30" height="18" rx="5"/><rect x="250" y="84" width="30" height="18" rx="5"/><rect x="290" y="60" width="30" height="18" rx="5"/></g><path d="M215 56h20M255 93h20M295 69h20" stroke="#e9ebee" stroke-width="3"/></svg>
+<h3>動かす</h3><p>つまみを回すか、スライダーを上げ下げします。</p></li>
+<li><svg viewBox="0 0 360 170" aria-hidden="true"><text x="30" y="80">近さを上げると、</text><text x="30" y="114">声が前に出ます。</text><path d="M286 52l0 46 12-11 9 19 9-4-9-19 16-1z" fill="#e9ebee"/></svg>
+<h3>迷わない</h3><p>説明は、いつも画面に日本語で出ます。</p></li>
+</ul>
+</div></section>
+
+<section class="list wrap" id="softs">
+<h2>やりたいことから選ぶ</h2>
+<p class="lead">すべて無料です。ボタンを押すと、ダウンロードが始まります。</p>
+<section class="group"><h3>弾く</h3><div class="cards">
+<article class="card" id="ak-piano">
+<div class="shot"><img src="images/ak-piano.webp" width="1600" height="868" alt="AK Piano の画面" loading="lazy"></div>
+<div class="text">
+<p class="want">ピアノを弾きたい</p>
+<h4><span class="logo">AK <i>Piano</i></span></h4>
+<p>実物のピアノの振動を計算で再現する、ピアノ音源です。アプリだけでも弾けて、DAW でも使えます。</p>
+<ul><li>Grand S、Grand Y、Upright の 3 つのピアノ</li><li>Pop、Ballad、Jazz など 17 種類のプリセット</li><li>踏む深さで響きが変わる、ハーフペダル対応</li></ul>
+<div class="listen"><span>音を聴く（約 60 秒、Grand S、プリセット「Pop」）</span><audio controls preload="none" src="audio/AK-Piano-demo.mp3"></audio></div><div class="get">
+<a class="btn win" href="https://github.com/r-akasako/ak-piano/releases/latest/download/AK-Piano-Windows.zip" aria-label="AK Piano の Windows 版をダウンロード">Windows 版<small>約 9 MB</small></a>
+<a class="btn mac" href="https://github.com/r-akasako/ak-piano/releases/latest/download/AK-Piano-Mac.zip" aria-label="AK Piano の Mac 版をダウンロード">Mac 版<small>約 35 MB</small></a>
+<a class="more" href="https://github.com/r-akasako/ak-piano" aria-label="AK Piano のくわしい説明">くわしい説明</a>
+</div></div></article>
+</div></section>
+<section class="group"><h3>1 画面でまとめて仕上げる</h3><div class="cards">
+<article class="card" id="ak-vocal-fx">
+<div class="shot"><img src="images/ak-vocal-fx.webp" width="1600" height="979" alt="AK Vocal FX の画面" loading="lazy"></div>
+<div class="text">
+<p class="want">歌を仕上げたい</p>
+<h4><span class="logo">AK <i>Vocal FX</i></span></h4>
+<p>歌の仕上げに要るものを、1 つの画面にまとめたエフェクトです。プリセットを選んで、つまみを回すだけで使えます。</p>
+<ul><li>リバーブ、EQ、ディエッサー、コンプ、ディレイ</li><li>ポップス、バラード、カラオケなど 64 種類のプリセット</li><li>自分のプリセットを保存できる</li></ul>
+<div class="get">
+<a class="btn win" href="https://github.com/r-akasako/ak-vocal-fx/releases/latest/download/AK-Vocal-FX-Windows.zip" aria-label="AK Vocal FX の Windows 版をダウンロード">Windows 版<small>約 4.6 MB</small></a>
+<a class="btn mac" href="https://github.com/r-akasako/ak-vocal-fx/releases/latest/download/AK-Vocal-FX-Mac.zip" aria-label="AK Vocal FX の Mac 版をダウンロード">Mac 版<small>約 17 MB</small></a>
+<a class="more" href="https://github.com/r-akasako/ak-vocal-fx" aria-label="AK Vocal FX のくわしい説明">くわしい説明</a>
+</div></div></article>
+<article class="card" id="ak-inst-fx">
+<div class="shot"><img src="images/ak-inst-fx.webp" width="1600" height="1006" alt="AK Inst FX の画面" loading="lazy"></div>
+<div class="text">
+<p class="want">楽器の音を仕上げたい</p>
+<h4><span class="logo">AK <i>Inst FX</i></span></h4>
+<p>楽器の音作りに要るものを、1 つの画面にまとめたエフェクトです。楽器を選んで、つまみを回すだけで使えます。</p>
+<ul><li>リバーブ、ワイド、ディレイ、EQ、ドライブ、コンプ</li><li>楽器のジャンルごとに並んだ 305 種類のプリセット</li><li>自分のプリセットを保存できる</li></ul>
+<div class="get">
+<a class="btn win" href="https://github.com/r-akasako/ak-inst-fx/releases/latest/download/AK-Inst-FX-Windows.zip" aria-label="AK Inst FX の Windows 版をダウンロード">Windows 版<small>約 4.7 MB</small></a>
+<a class="btn mac" href="https://github.com/r-akasako/ak-inst-fx/releases/latest/download/AK-Inst-FX-Mac.zip" aria-label="AK Inst FX の Mac 版をダウンロード">Mac 版<small>約 17 MB</small></a>
+<a class="more" href="https://github.com/r-akasako/ak-inst-fx" aria-label="AK Inst FX のくわしい説明">くわしい説明</a>
+</div></div></article>
+</div></section>
+<section class="group"><h3>1 つずつ整える</h3><div class="cards">
+<article class="card" id="ak-eq">
+<div class="shot"><img src="images/ak-eq.webp" width="1600" height="1067" alt="AK EQ の画面" loading="lazy"></div>
+<div class="text">
+<p class="want">音色を整えたい</p>
+<h4><span class="logo">AK <i>EQ</i></span></h4>
+<p>楽器を選ぶと、どこを上げるとどう良くなるかを教えてくれる、10 バンドのイコライザーです。</p>
+<ul><li>48 種類の楽器に、それぞれ専用の 10 か所</li><li>選ぶだけで整う 120 種類のプリセット</li><li>音は遅れない</li></ul>
+<div class="get">
+<a class="btn win" href="https://github.com/r-akasako/ak-eq/releases/latest/download/AK-EQ-Windows.zip" aria-label="AK EQ の Windows 版をダウンロード">Windows 版<small>約 4.6 MB</small></a>
+<a class="btn mac" href="https://github.com/r-akasako/ak-eq/releases/latest/download/AK-EQ-Mac.zip" aria-label="AK EQ の Mac 版をダウンロード">Mac 版<small>約 17 MB</small></a>
+<a class="more" href="https://github.com/r-akasako/ak-eq" aria-label="AK EQ のくわしい説明">くわしい説明</a>
+</div></div></article>
+<article class="card" id="ak-comp">
+<div class="shot"><img src="images/ak-comp.webp" width="1280" height="800" alt="AK Comp の画面" loading="lazy"></div>
+<div class="text">
+<p class="want">音の大きさを揃えたい</p>
+<h4><span class="logo">AK <i>Comp</i></span></h4>
+<p>タイプを選んで、つまみを 1 つ回すだけのコンプレッサーです。</p>
+<ul><li>歌、ドラム、曲全体などに合わせた 5 つのタイプ</li><li>音の山を -1 dB で止めるリミッターが、いつもオン</li><li>回しても、全体の音量はあまり変わらない</li></ul>
+<div class="get">
+<a class="btn win" href="https://github.com/r-akasako/ak-comp/releases/latest/download/AK-Comp-Windows.zip" aria-label="AK Comp の Windows 版をダウンロード">Windows 版<small>約 4.5 MB</small></a>
+<a class="btn mac" href="https://github.com/r-akasako/ak-comp/releases/latest/download/AK-Comp-Mac.zip" aria-label="AK Comp の Mac 版をダウンロード">Mac 版<small>約 16 MB</small></a>
+<a class="more" href="https://github.com/r-akasako/ak-comp" aria-label="AK Comp のくわしい説明">くわしい説明</a>
+</div></div></article>
+<article class="card" id="ak-reverb">
+<div class="shot"><img src="images/ak-reverb.webp" width="1600" height="868" alt="AK Reverb の画面" loading="lazy"></div>
+<div class="text">
+<p class="want">響きを付けたい</p>
+<h4><span class="logo">AK <i>Reverb</i></span></h4>
+<p>トラックの楽器をプリセットから選んで、つまみを回すだけのリバーブです。</p>
+<ul><li>部屋、ホール、教会など 6 種類の響き</li><li>歌、ピアノ、ドラム、和楽器など 107 種類のプリセット</li><li>もとの音は遅れない</li></ul>
+<div class="get">
+<a class="btn win" href="https://github.com/r-akasako/ak-reverb/releases/latest/download/AK-Reverb-Windows.zip" aria-label="AK Reverb の Windows 版をダウンロード">Windows 版<small>約 4.5 MB</small></a>
+<a class="btn mac" href="https://github.com/r-akasako/ak-reverb/releases/latest/download/AK-Reverb-Mac.zip" aria-label="AK Reverb の Mac 版をダウンロード">Mac 版<small>約 17 MB</small></a>
+<a class="more" href="https://github.com/r-akasako/ak-reverb" aria-label="AK Reverb のくわしい説明">くわしい説明</a>
+</div></div></article>
+<article class="card" id="ak-wide">
+<div class="shot"><img src="images/ak-wide.webp" width="1520" height="1040" alt="AK Wide の画面" loading="lazy"></div>
+<div class="text">
+<p class="want">音を左右に広げたい</p>
+<h4><span class="logo">AK <i>Wide</i></span></h4>
+<p>つまみを回すだけで、音が左右に広がるエフェクトです。広がりは、絵で見て確かめられます。</p>
+<ul><li>弦、シンセ、ギター、曲全体など 67 種類のプリセット</li><li>スピーカーが 1 つの機器でも、もとの音色は変わらない</li><li>音は遅れない</li></ul>
+<div class="get">
+<a class="btn win" href="https://github.com/r-akasako/ak-wide/releases/latest/download/AK-Wide-Windows.zip" aria-label="AK Wide の Windows 版をダウンロード">Windows 版<small>約 4.5 MB</small></a>
+<a class="btn mac" href="https://github.com/r-akasako/ak-wide/releases/latest/download/AK-Wide-Mac.zip" aria-label="AK Wide の Mac 版をダウンロード">Mac 版<small>約 17 MB</small></a>
+<a class="more" href="https://github.com/r-akasako/ak-wide" aria-label="AK Wide のくわしい説明">くわしい説明</a>
+</div></div></article>
+</div></section>
+</section>
+
+<section class="set wrap" id="install">
+<h2>入れ方</h2>
+<p class="lead">どのソフトも同じ手順です。DAW（曲作りのソフト）を使っている人は、先に閉じておいてください。</p>
+<div class="os">
+<div><h3>Windows</h3><p>Windows 10 / 11（64 ビット）。プラグインは VST3</p>
+<ol><li>ダウンロードした ZIP を右クリックして「すべて展開」を選びます</li><li>名前の最後が <b>Setup.exe</b> のファイルを実行します</li><li>「Windows によって PC が保護されました」と出たら、<b>「詳細情報」→「実行」</b>を押します</li><li>画面の案内に沿って進めます。場所は、通常はそのままで大丈夫です</li></ol></div>
+<div><h3>Mac</h3><p>macOS 11 以降（Intel / Apple シリコン）。プラグインは VST3 と Audio Units</p>
+<ol><li>ダウンロードした ZIP を開き、名前の最後が <b>.pkg</b> のファイルをダブルクリックします</li><li>開けないという表示が出たら、その表示を閉じます</li><li><b>「システム設定」→「プライバシーとセキュリティ」</b>を開き、下のほうの<b>「このまま開く」</b>を押します</li><li>画面の案内に沿って進めます</li></ol></div>
+</div>
+<div class="why"><h3>警告が出る理由</h3>
+<p>個人制作の無料ソフトなので、有料の「発行元の署名」や「Apple の公証」をつけていません。そのため、Windows と Mac は「発行元を確認できないソフト」として警告を出します。安全のため、必ずこのページか、「くわしい説明」のページからダウンロードしてください。</p></div>
+</section>
+
+<section class="help wrap" id="help">
+<h2>困ったとき</h2>
+<dl>
+<div><dt>DAW がなくても使えますか？</dt><dd>AK Piano は、アプリだけで弾けます。鍵盤がなくても、画面の鍵盤をマウスで弾けます。エフェクトは、DAW の中で使います。</dd></div>
+<div><dt>DAW の一覧に出てきません</dt><dd>プラグインを再スキャンしてください。ブランド名は AK Soft と表示されます。Mac で出てこないときは、再起動も試してください。</dd></div>
+<div><dt>Mac でも動きますか？</dt><dd>自動検査で動作を確かめていますが、実際の Mac ではまだ確認できていません。使ってみた様子を教えていただけると助かります。</dd></div>
+<div><dt>うまく動きません</dt><dd>それぞれのソフトの連絡用ページから教えてください（GitHub の無料登録が要ります）。<a href="https://github.com/r-akasako/ak-piano/issues">Piano</a>、<a href="https://github.com/r-akasako/ak-vocal-fx/issues">Vocal FX</a>、<a href="https://github.com/r-akasako/ak-inst-fx/issues">Inst FX</a>、<a href="https://github.com/r-akasako/ak-eq/issues">EQ</a>、<a href="https://github.com/r-akasako/ak-comp/issues">Comp</a>、<a href="https://github.com/r-akasako/ak-reverb/issues">Reverb</a>、<a href="https://github.com/r-akasako/ak-wide/issues">Wide</a></dd></div>
+</dl>
+</section>
+</main>
+
+<footer><div class="wrap">
+<span class="logo">AK <i>Soft</i></span>
+<div><p>© 2026 R.Akasako</p>
+<p>ソフトは現状のまま提供します。使用したことで生じた損害について、制作者は責任を負いません。使っている部品や録音のライセンスは、それぞれの「くわしい説明」のページに書いてあります。</p>
+<p>VST は Steinberg Media Technologies GmbH の登録商標です。</p></div>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id), dial = $('dial'), knob = $('knob'), stops = [...dial.querySelectorAll('button')], last = stops.length - 1;
+let now = +knob.getAttribute('aria-valuenow');
+const pick = i => {
+  i = Math.max(0, Math.min(last, i));
+  if (i === now) return;
+  now = i;
+  const d = stops[i].dataset;
+  stops.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+  dial.style.setProperty('--v', last ? i / last : .5);
+  knob.setAttribute('aria-valuenow', i);
+  knob.setAttribute('aria-valuetext', 'AK ' + d.name);
+  $('n-name').textContent = d.name;
+  $('n-want').textContent = d.want;
+  $('n-line').textContent = d.line;
+  $('n-go').href = '#' + d.id;
+};
+stops.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+const aim = e => {
+  const r = knob.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+  if (Math.hypot(x, y) < r.width * .08) return;
+  const a = Math.atan2(x, -y) * 180 / Math.PI;
+  pick(Math.round((Math.max(-140, Math.min(140, a)) + 140) / 280 * last));
+};
+knob.addEventListener('pointerdown', e => { knob.setPointerCapture(e.pointerId); aim(e); });
+knob.addEventListener('pointermove', e => { if (knob.hasPointerCapture(e.pointerId)) aim(e); });
+knob.addEventListener('keydown', e => {
+  const to = {ArrowRight: now + 1, ArrowUp: now + 1, ArrowLeft: now - 1, ArrowDown: now - 1, Home: 0, End: last}[e.key];
+  if (to !== undefined) { e.preventDefault(); pick(to); }
+});
+// 見ている人のパソコンに合うほうのボタンをオレンジにする
+document.documentElement.classList.add(/Mac|iPhone|iPad/.test(navigator.userAgent) ? 'apple' : 'pc');
+}
+</script>
+</body>
+</html>
