@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f36"/><stop offset="1" stop-color="#121417"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="1" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ff5a35"/></linearGradient>
+<linearGradient id="o" x1="120" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ff5a35"/></linearGradient></defs><rect x="24" y="24" width="976" height="976" rx="210" fill="url(#b)"/><rect x="29" y="29" width="966" height="966" rx="205" fill="none" stroke="#454b55" stroke-width="10"/>
+
+<g fill="none" stroke="#3d434d" stroke-width="58" stroke-linecap="round"><path d="M150 277V747"/><path d="M253 277V747"/><path d="M357 277V747"/><path d="M460 277V747"/><path d="M564 277V747"/><path d="M667 277V747"/><path d="M770 277V747"/><path d="M874 277V747"/></g>
+<g fill="none" stroke="url(#o)" stroke-width="58" stroke-linecap="round"><path d="M150 477V547"/><path d="M253 417V607"/><path d="M357 347V677"/><path d="M460 277V747"/><path d="M564 477V547"/><path d="M667 417V607"/><path d="M770 347V677"/><path d="M874 277V747"/></g></svg>
