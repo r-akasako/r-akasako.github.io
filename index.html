@@ -38,7 +38,7 @@ nav a:hover{color:var(--hot)}
 h1{font-size:clamp(34px,5.2vw,64px);line-height:1.2}
 h1 span{display:block}
 .say p{margin-top:22px;max-width:32em}
-.dial{grid-area:dial;align-self:center;justify-self:center;position:relative;width:100%;max-width:540px;aspect-ratio:1;--v:0.5000;transition:--v .28s ease-out}
+.dial{grid-area:dial;align-self:center;justify-self:center;position:relative;width:100%;max-width:540px;aspect-ratio:1;--v:0.4000;transition:--v .28s ease-out}
 .dial svg{position:absolute;inset:22%;width:56%;height:56%;touch-action:pan-y;cursor:grab;border-radius:50%}
 .dial svg:active{cursor:grabbing}
 .dial .arc{stroke-dasharray:calc(var(--v)*100px) 200px}
@@ -148,7 +148,7 @@ nav{gap:14px;font-size:14px}nav a:nth-child(2){display:none}
 <p>AK Soft は、音楽や動画を作る人のための、無料のソフトです。ピアノ音源、歌や楽器の音を整えるエフェクト、声の素材を大きくするアプリを、個人で作っています。Windows と Mac で使えて、登録はいりません。</p>
 </div>
 <div class="dial" id="dial">
-<svg viewBox="0 0 400 400" id="knob" role="slider" tabindex="0" aria-label="ソフトを選ぶつまみ" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" aria-valuetext="AK Comp">
+<svg viewBox="0 0 400 400" id="knob" role="slider" tabindex="0" aria-label="ソフトを選ぶつまみ" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2" aria-valuetext="AK Comp">
 <defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f454f"/><stop offset="1" stop-color="#23262c"/></linearGradient></defs>
 <circle cx="200" cy="200" r="190" fill="#1e2126"/>
 <g fill="none" stroke-width="16" stroke-linecap="round"><path d="M88.9 332.4A172.8 172.8 0 1 1 311.1 332.4" stroke="#30353d"/><path class="arc" pathLength="100" d="M88.9 332.4A172.8 172.8 0 1 1 311.1 332.4" stroke="#ff6a45"/></g>
@@ -157,9 +157,10 @@ nav{gap:14px;font-size:14px}nav a:nth-child(2){display:none}
 <path class="hand" d="M200 76V126" stroke="#e9ebee" stroke-width="13" stroke-linecap="round"/>
 </svg>
 <button type="button" style="left:22.36%;top:82.94%" data-id="ak-piano" data-name="Piano" data-want="ピアノを弾きたい" data-line="実物のピアノの振動を計算で再現する、ピアノ音源です。アプリだけでも弾けて、DAW でも使えます。" aria-pressed="false" aria-label="AK Piano"><img src="icons/ak-piano.svg" alt="" width="64" height="64"><span>Piano</span></button>
-<button type="button" style="left:9.59%;top:35.29%" data-id="ak-master" data-name="Master" data-want="曲全体を仕上げたい" data-line="曲全体に入れるだけで、音をプロっぽく整えて、ちょうどいい音量にするエフェクトです。" aria-pressed="false" aria-label="AK Master"><img src="icons/ak-master.svg" alt="" width="64" height="64"><span>Master</span></button>
-<button type="button" style="left:50.00%;top:7.00%" data-id="ak-comp" data-name="Comp" data-want="音の大きさを揃えたい" data-line="タイプを選んで、つまみを 1 つ回すだけのコンプレッサーです。" aria-pressed="true" aria-label="AK Comp"><img src="icons/ak-comp.svg" alt="" width="64" height="64"><span>Comp</span></button>
-<button type="button" style="left:90.41%;top:35.29%" data-id="ak-reverb" data-name="Reverb" data-want="響きを付けたい" data-line="トラックの楽器をプリセットから選んで、つまみを回すだけのリバーブです。" aria-pressed="false" aria-label="AK Reverb"><img src="icons/ak-reverb.svg" alt="" width="64" height="64"><span>Reverb</span></button>
+<button type="button" style="left:7.24%;top:45.51%" data-id="ak-master" data-name="Master" data-want="曲全体を仕上げたい" data-line="曲全体に入れるだけで、音をプロっぽく整えて、ちょうどいい音量にするエフェクトです。" aria-pressed="false" aria-label="AK Master"><img src="icons/ak-master.svg" alt="" width="64" height="64"><span>Master</span></button>
+<button type="button" style="left:29.81%;top:12.03%" data-id="ak-comp" data-name="Comp" data-want="音の大きさを揃えたい" data-line="タイプを選んで、つまみを 1 つ回すだけのコンプレッサーです。" aria-pressed="true" aria-label="AK Comp"><img src="icons/ak-comp.svg" alt="" width="64" height="64"><span>Comp</span></button>
+<button type="button" style="left:70.19%;top:12.03%" data-id="ak-reverb" data-name="Reverb" data-want="響きを付けたい" data-line="トラックの楽器をプリセットから選んで、つまみを回すだけのリバーブです。" aria-pressed="false" aria-label="AK Reverb"><img src="icons/ak-reverb.svg" alt="" width="64" height="64"><span>Reverb</span></button>
+<button type="button" style="left:92.76%;top:45.51%" data-id="ak-crazy-fx" data-name="Crazy FX" data-want="音をめちゃくちゃに変えたい" data-line="飛び道具のエフェクトを 15 個集めました。箱のボタンを押して、つまみを 1 つ動かすだけで、音が大きく変わります。" aria-pressed="false" aria-label="AK Crazy FX"><img src="icons/ak-crazy-fx.svg" alt="" width="64" height="64"><span>Crazy FX</span></button>
 <button type="button" style="left:77.64%;top:82.94%" data-id="ak-voice-leveler-app" data-name="Voice Leveler" data-want="声の素材を大きくしたい" data-line="WAV ファイルを入れるだけで、音量をそろえたり、大きくしたりするアプリです。動画で使う短い声の素材に向いています。" aria-pressed="false" aria-label="AK Voice Leveler"><img src="icons/ak-voice-leveler-app.svg" alt="" width="64" height="64"><span>Voice Leveler</span></button>
 <p>つまみを回すか<br>アイコンを押す</p>
 </div>
@@ -240,6 +241,20 @@ nav{gap:14px;font-size:14px}nav a:nth-child(2){display:none}
 <a class="more" href="https://github.com/r-akasako/ak-reverb" aria-label="AK Reverb のくわしい説明">くわしい説明</a>
 </div></div></article>
 </div></section>
+<section class="group"><h3>音を大きく変える</h3><div class="cards">
+<article class="card" id="ak-crazy-fx">
+<div class="shot"><img src="images/ak-crazy-fx.webp" width="1600" height="1066" alt="AK Crazy FX の画面" loading="lazy"></div>
+<div class="text">
+<p class="want">音をめちゃくちゃに変えたい</p>
+<h4><span class="logo">AK <i>Crazy FX</i></span></h4>
+<p>飛び道具のエフェクトを 15 個集めました。箱のボタンを押して、つまみを 1 つ動かすだけで、音が大きく変わります。</p>
+<ul><li>ビット破壊、ロボット、逆回し、急ブレーキなど 15 個</li><li>何を上げるとどうなるかが、箱に書いてある</li><li>音の山を -1 dB で止めるリミッターが、いつもオン</li></ul>
+<div class="get">
+<a class="btn win" href="https://github.com/r-akasako/ak-crazy-fx/releases/latest/download/AK-Crazy-FX-Windows.zip" aria-label="AK Crazy FX の Windows 版をダウンロード">Windows 版<small>約 4.5 MB</small></a>
+<a class="btn mac" href="https://github.com/r-akasako/ak-crazy-fx/releases/latest/download/AK-Crazy-FX-Mac.zip" aria-label="AK Crazy FX の Mac 版をダウンロード">Mac 版<small>約 17 MB</small></a>
+<a class="more" href="https://github.com/r-akasako/ak-crazy-fx" aria-label="AK Crazy FX のくわしい説明">くわしい説明</a>
+</div></div></article>
+</div></section>
 <section class="group"><h3>声の素材をまとめて整える</h3><div class="cards">
 <article class="card" id="ak-voice-leveler-app">
 <div class="shot"><img src="images/ak-voice-leveler-app.webp" width="1600" height="1191" alt="AK Voice Leveler の画面" loading="lazy"></div>
@@ -275,7 +290,7 @@ nav{gap:14px;font-size:14px}nav a:nth-child(2){display:none}
 <div><dt>DAW がなくても使えますか？</dt><dd>AK Piano は、アプリだけで弾けます。鍵盤がなくても、画面の鍵盤をマウスで弾けます。AK Voice Leveler も、DAW のいらないアプリです。そのほかのエフェクトは、DAW の中で使います。</dd></div>
 <div><dt>DAW の一覧に出てきません</dt><dd>プラグインを再スキャンしてください。ブランド名は AK Soft と表示されます。Mac で出てこないときは、再起動も試してください。</dd></div>
 <div><dt>Mac でも動きますか？</dt><dd>自動検査で動作を確かめていますが、実際の Mac ではまだ確認できていません。使ってみた様子を教えていただけると助かります。</dd></div>
-<div><dt>うまく動きません</dt><dd>それぞれのソフトの連絡用ページから教えてください（GitHub の無料登録が要ります）。<a href="https://github.com/r-akasako/ak-piano/issues">Piano</a>、<a href="https://github.com/r-akasako/ak-master/issues">Master</a>、<a href="https://github.com/r-akasako/ak-comp/issues">Comp</a>、<a href="https://github.com/r-akasako/ak-reverb/issues">Reverb</a>、<a href="https://github.com/r-akasako/ak-voice-leveler-app/issues">Voice Leveler</a></dd></div>
+<div><dt>うまく動きません</dt><dd>それぞれのソフトの連絡用ページから教えてください（GitHub の無料登録が要ります）。<a href="https://github.com/r-akasako/ak-piano/issues">Piano</a>、<a href="https://github.com/r-akasako/ak-master/issues">Master</a>、<a href="https://github.com/r-akasako/ak-comp/issues">Comp</a>、<a href="https://github.com/r-akasako/ak-reverb/issues">Reverb</a>、<a href="https://github.com/r-akasako/ak-crazy-fx/issues">Crazy FX</a>、<a href="https://github.com/r-akasako/ak-voice-leveler-app/issues">Voice Leveler</a></dd></div>
 </dl>
 </section>
 </main>
